@@ -64,7 +64,7 @@
 
     // Load Songs
     async function loadSongs(q = "") {
-      const res = await fetch("http://localhost:5000/api/songs?q=" + encodeURIComponent(q));
+      const res = await fetch("https://melofy-webapp.onrender.com/api/songs?q=" + encodeURIComponent(q));
       const songs = await res.json();
 
       const container = document.getElementById("songsList");
@@ -88,7 +88,7 @@
 
     // Load Favourites
     async function loadFavs() {
-      const res = await fetch("http://localhost:5000/api/songs/favourites", { headers });
+      const res = await fetch("https://melofy-webapp.onrender.com/api/songs/favourites", { headers });
       const favs = await res.json();
 
       const c = document.getElementById("favs");
@@ -103,7 +103,7 @@
 
     // Load Playlists
     async function loadPlaylists() {
-      const res = await fetch("http://localhost:5000/api/playlist", { headers });
+      const res = await fetch("https://melofy-webapp.onrender.com/api/playlist", { headers });
       const pls = await res.json();
 
       const c = document.getElementById("playlists");
@@ -126,7 +126,7 @@
 
     // Favourite Toggle
     async function toggleFav(songId) {
-      await fetch("http://localhost:5000/api/songs/favourite/" + songId, {
+      await fetch("https://melofy-webapp.onrender.com/api/songs/favourite/" + songId, {
         method: "POST",
         headers
       });
@@ -138,7 +138,7 @@
       const name = document.getElementById("plName").value.trim();
       if (!name) return alert("Enter playlist name");
 
-      const res = await fetch("http://localhost:5000/api/playlist/create", {
+      const res = await fetch("https://melofy-webapp.onrender.com/api/playlist/create", {
         method: "POST",
         headers,
         body: JSON.stringify({ name })
@@ -160,7 +160,7 @@
       const idx = prompt("Enter playlist index (0,1,2...)");
       if (idx === null) return;
 
-      const res = await fetch(`http://localhost:5000/api/playlist/add/${idx}/${songId}`, {
+      const res = await fetch(`https://melofy-webapp.onrender.com/api/playlist/add/${idx}/${songId}`, {
         method: "POST",
         headers
       });
@@ -175,7 +175,7 @@
 
     // View Playlist
     window.viewPlaylist = async function (idx) {
-      const res = await fetch("http://localhost:5000/api/playlist", { headers });
+      const res = await fetch("https://melofy-webapp.onrender.com/api/playlist", { headers });
       const pls = await res.json();
 
       const p = pls[idx];

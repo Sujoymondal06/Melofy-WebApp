@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-require('dotenv').config();
 const Song = require('./models/Song');
 
 const songs = [
@@ -30,24 +29,11 @@ const songs = [
     album: "Remix Album",
     duration: "4:31",
     url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
-  },
-  {
-    title: "Romantic Track",
-    artist: "Singer AB",
-    album: "Love Songs",
-    duration: "3:50",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
-  },
-  {
-  title: "Bollywood DJ Remix 2025",
-  artist: "DJ Arjun",
-  album: "Indian EDM Collection",
-  duration: "4:55",
-  url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3"
   }
 ];
 
-mongoose.connect(process.env.MONGO_URI)
+mongoose
+  .connect("mongodb+srv://Sujoy:Sujoy123@cluster0.ehh9wpo.mongodb.net/melofy_db")
   .then(async () => {
     await Song.deleteMany({});
     await Song.insertMany(songs);

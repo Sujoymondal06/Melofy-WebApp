@@ -1,27 +1,44 @@
+const API_BASE_URL = "https://melofy-webapp.onrender.com";
+
 document.getElementById("btnSearch").addEventListener("click", () => {
   const q = document.getElementById("search").value;
   load(q);
 });
 
 async function load(q = "") {
-  const res = await fetch("http://localhost:5000/api/songs?q=" + encodeURIComponent(q));
-  const songs = await res.json();
-
   const container = document.getElementById("songsList");
-  container.innerHTML = "";
+  container.innerHTML = "Loading...";
 
-  songs.forEach(s => {
-    const div = document.createElement("div");
-    div.className = "song";
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/songs?q=${encodeURIComponent(q)}`);
+    
+    if (!res.ok) throw new Error("Something went wrong: " + res.status);
 
-    div.innerHTML = `
-      <b>${s.title}</b> - ${s.artist} (${s.duration})
-      <br>
-      <audio controls src="${s.url}"></audio>
-    `;
+    const songs = await res.json();
 
-    container.appendChild(div);
-  });
+    container.innerHTML = "";
+
+    if (!songs || songs.length === 0) {
+      container.innerHTML = "<p>No songs found.</p>";
+      return;
+    }
+
+    songs.forEach(s => {
+      const div = document.createElement("div");
+      div.className = "song";
+
+      div.innerHTML = `
+        <b>${s.title}</b> - ${s.artist} (${s.duration})
+        <br>
+        <audio controls src="${s.url}"></audio>
+      `;
+
+      container.appendChild(div);
+    });
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = "<p>Error loading songs. Please try again later.</p>";
+  }
 }
 
 load();
